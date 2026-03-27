@@ -1,0 +1,1087 @@
+/* Import massive animations */
+@import "../styles/massive-animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   CRITICAL PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+/* Force hardware acceleration on all animated elements */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduce repaints and reflows */
+img,
+video {
+    will-change: auto;
+    transform: translateZ(0);
+}
+
+/* Optimize rendering for animations */
+.animate-sparkle,
+.animate-particle-float,
+.animate-pulse-slow,
+.animate-float,
+.animate-robot-float,
+.animate-fade-in-up,
+.animate-slide-in-left,
+.animate-slide-in-right,
+.animate-scale-in,
+.animate-bounce-in,
+.particle,
+[class*="animate-"] {
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    -webkit-backface-visibility: hidden;
+}
+
+/* Optimize glass effects */
+.glass,
+.glass-hover,
+.glass-nav {
+    contain: layout style;
+    transform: translateZ(0);
+}
+
+/* Reduce blur for better performance */
+.blur-xl {
+    filter: blur(16px) !important;
+}
+
+.blur-lg {
+    filter: blur(10px) !important;
+}
+
+.blur-md {
+    filter: blur(6px) !important;
+}
+
+/* Custom slider styles for bot configurator */
+.slider-green::-webkit-slider-thumb {
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #10b981;
+    cursor: pointer;
+    border: 2px solid #065f46;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.slider-green::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #10b981;
+    cursor: pointer;
+    border: 2px solid #065f46;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.slider-orange::-webkit-slider-thumb {
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #f97316;
+    cursor: pointer;
+    border: 2px solid #9a3412;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+
+.slider-orange::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #f97316;
+    cursor: pointer;
+    border: 2px solid #9a3412;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+
+.slider-purple::-webkit-slider-thumb {
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #a855f7;
+    cursor: pointer;
+    border: 2px solid #581c87;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.slider-purple::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #a855f7;
+    cursor: pointer;
+    border: 2px solid #581c87;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+@layer base {
+    :root {
+        --theme-primary: #3b82f6;
+        --theme-secondary: #1d4ed8;
+        --theme-accent: #60a5fa;
+        --theme-glow: rgba(59, 130, 246, 0.5);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #05070B;
+        color: white;
+    }
+
+    /* DezerHost Fonts */
+    .font-orbitron { 
+        font-family: 'Orbitron', sans-serif; 
+    }
+    
+    .font-rajdhani { 
+        font-family: 'Rajdhani', sans-serif; 
+    }
+
+    /* Glass Panel Effect */
+    .glass-panel {
+        background: rgba(15, 22, 35, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid #1A2233;
+    }
+
+    /* Neon Text Effect */
+    .neon-text {
+        text-shadow: 0 0 10px rgba(47, 107, 255, 0.5);
+    }
+
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #0f172a;
+        color: white;
+    }
+
+    /* Dynamic theme utilities */
+    .theme-primary {
+        color: var(--theme-primary);
+    }
+
+    .theme-accent {
+        color: var(--theme-accent);
+    }
+
+    .theme-bg-primary {
+        background-color: var(--theme-primary);
+    }
+
+    .theme-border-primary {
+        border-color: var(--theme-primary);
+    }
+
+    .theme-glow {
+        box-shadow: 0 0 20px var(--theme-glow);
+    }
+
+    /* Enhanced theme-aware gradient text */
+    .theme-gradient-text {
+        background: linear-gradient(-45deg, var(--theme-primary), var(--theme-accent));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Performance Optimization: Disable animations for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    /* Performance Optimization: Reduce animations on low-end devices */
+    @media (max-width: 768px) and (max-height: 1024px) {
+
+        .animate-sparkle,
+        .animate-particle-float,
+        .animate-pulse-slow {
+            animation-duration: 4s !important;
+        }
+    }
+
+    /* GPU acceleration for better performance */
+    .animate-sparkle,
+    .animate-particle-float,
+    .animate-pulse-slow,
+    .animate-float,
+    .animate-robot-float,
+    .animate-fade-in-up,
+    .animate-slide-in-left,
+    .animate-slide-in-right,
+    .animate-scale-in,
+    .animate-bounce-in {
+        will-change: transform, opacity;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        perspective: 1000px;
+    }
+
+    /* Performance: Contain layout for animated containers */
+    .glass,
+    .glass-hover,
+    [data-scroll-animate] {
+        contain: layout style paint;
+    }
+}
+
+@layer utilities {
+    .bg-gradient-radial {
+        background: radial-gradient(var(--tw-gradient-stops));
+    }
+
+    .bg-gradient-conic {
+        background: conic-gradient(var(--tw-gradient-stops));
+    }
+
+    /* Page Transition Animations */
+    .page-transition-enter {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    .page-transition-enter-active {
+        opacity: 1;
+        transform: translateX(0);
+        transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    .page-transition-exit {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .page-transition-exit-active {
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    .page-transition-enter-reverse {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+
+    .page-transition-enter-reverse-active {
+        opacity: 1;
+        transform: translateX(0);
+        transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    .page-transition-exit-reverse {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .page-transition-exit-reverse-active {
+        opacity: 0;
+        transform: translateX(100%);
+        transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    /* Smooth page transitions */
+    .page-enter {
+        opacity: 0;
+        transform: translateX(0px) scale(0.98);
+    }
+
+    .page-enter-active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page-enter-from-left {
+        opacity: 0;
+        transform: translateX(-30px) scale(0.98);
+    }
+
+    .page-enter-from-left-active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page-enter-from-right {
+        opacity: 0;
+        transform: translateX(30px) scale(0.98);
+    }
+
+    .page-enter-from-right-active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Smooth content animations */
+    .content-fade-in {
+        animation: contentFadeIn 800ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes contentFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Enhanced Glassy Navigation Styles - Improved Visibility */
+.glass-nav {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-nav:hover {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Floating animation for navbar */
+@keyframes float-nav {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+.nav-float {
+    animation: float-nav 6s ease-in-out infinite;
+}
+
+/* Enhanced backdrop blur support */
+@supports (backdrop-filter: blur(20px)) {
+    .glass-nav {
+        backdrop-filter: blur(20px);
+    }
+}
+
+@supports not (backdrop-filter: blur(20px)) {
+    .glass-nav {
+        background: rgba(15, 23, 42, 0.95);
+    }
+}
+
+/* Loading Animations */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.animate-shimmer {
+    animation: shimmer 2s infinite linear;
+}
+
+/* Pulse animation variations */
+.animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-pulse-fast {
+    animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Simplified bounce in animation - GPU optimized */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale3d(0.8, 0.8, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+.animate-bounce-in {
+    animation: bounceIn 0.4s ease-out;
+}
+
+/* Simplified fade in up animation - GPU optimized */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Simplified slide in from left - GPU optimized */
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translate3d(-20px, 0, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.4s ease-out;
+}
+
+/* Simplified slide in from right - GPU optimized */
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translate3d(20px, 0, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out;
+}
+
+/* Simplified scale in animation - GPU optimized */
+@keyframes scaleIn {
+    0% {
+        opacity: 0;
+        transform: scale3d(0.9, 0.9, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* Stagger animation delays */
+.animate-delay-100 {
+    animation-delay: 0.1s;
+}
+
+.animate-delay-200 {
+    animation-delay: 0.2s;
+}
+
+.animate-delay-300 {
+    animation-delay: 0.3s;
+}
+
+.animate-delay-500 {
+    animation-delay: 0.5s;
+}
+
+/* Loading dots animation */
+@keyframes loadingDots {
+
+    0%,
+    20% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    80%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.loading-dots span:nth-child(1) {
+    animation: loadingDots 1.4s infinite ease-in-out;
+    animation-delay: 0s;
+}
+
+.loading-dots span:nth-child(2) {
+    animation: loadingDots 1.4s infinite ease-in-out;
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation: loadingDots 1.4s infinite ease-in-out;
+    animation-delay: 0.4s;
+}
+
+/* Enhanced Navigation Item Hover Effects */
+.nav-item {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover {
+    transform: translateY(-1px);
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-item:hover::before {
+    opacity: 1;
+}
+
+/* Glassy button effects */
+.glass-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Additional Loading Animations for Home Page */
+
+/* Typewriter effect for loading text */
+@keyframes typewriter {
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+.animate-typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typewriter 2s steps(40, end);
+}
+
+/* Simplified glow pulse - Reduced intensity */
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+    }
+}
+
+.animate-glow-pulse {
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Simplified staggered fade in - GPU optimized */
+@keyframes staggerFadeIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 15px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-stagger-fade-in {
+    animation: staggerFadeIn 0.4s ease-out forwards;
+}
+
+/* Enhanced delay classes for more precise timing */
+.animate-delay-400 {
+    animation-delay: 0.4s;
+}
+
+.animate-delay-600 {
+    animation-delay: 0.6s;
+}
+
+.animate-delay-700 {
+    animation-delay: 0.7s;
+}
+
+.animate-delay-800 {
+    animation-delay: 0.8s;
+}
+
+.animate-delay-900 {
+    animation-delay: 0.9s;
+}
+
+.animate-delay-1000 {
+    animation-delay: 1s;
+}
+
+.animate-delay-1200 {
+    animation-delay: 1.2s;
+}
+
+.animate-delay-1400 {
+    animation-delay: 1.4s;
+}
+
+.animate-delay-1500 {
+    animation-delay: 1.5s;
+}
+
+.animate-delay-1600 {
+    animation-delay: 1.6s;
+}
+
+.animate-delay-1800 {
+    animation-delay: 1.8s;
+}
+
+.animate-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animate-delay-2200 {
+    animation-delay: 2.2s;
+}
+
+.animate-delay-2400 {
+    animation-delay: 2.4s;
+}
+
+.animate-delay-2600 {
+    animation-delay: 2.6s;
+}
+
+.animate-delay-2800 {
+    animation-delay: 2.8s;
+}
+
+/* Smooth scale hover effect */
+.hover\:scale-102:hover {
+    transform: scale(1.02);
+}
+
+/* Enhanced glass effects */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-hover:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Service image hover effects */
+.service-image {
+    transition: all 0.3s ease;
+}
+
+.service-image:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* Simplified gradient text - Static for performance */
+.gradient-text {
+    background: linear-gradient(-45deg, #8b5cf6, #06b6d4, #10b981, #f59e0b);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Animation removed for performance - static gradient */
+}
+
+/* Loading spinner variations */
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spinSlow 3s linear infinite;
+}
+
+/* Bounce animation for stars */
+.animate-bounce-star {
+    animation: bounce 1s infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Pulsing dot indicator */
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+.animate-pulse-dot {
+    animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Enhanced Plan Card Hover Effects */
+.text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.text-shadow-xl {
+    text-shadow: 0 6px 12px rgba(0, 0, 0, 0.9), 0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Plan card background image reveal animation */
+@keyframes imageReveal {
+    0% {
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: scale(1.1);
+        filter: blur(0px);
+    }
+}
+
+.animate-image-reveal {
+    animation: imageReveal 0.5s ease-out forwards;
+}
+
+/* Enhanced glow effects for plan cards */
+@keyframes planGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 60px rgba(139, 92, 246, 0.4);
+    }
+}
+
+.animate-plan-glow {
+    animation: planGlow 2s ease-in-out infinite;
+}
+
+/* Smooth background image transitions */
+.bg-image-hover {
+    background-size: 120%;
+    background-position: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bg-image-hover:hover {
+    background-size: 110%;
+    filter: brightness(1.1) contrast(1.1);
+}
+
+/* Enhanced button hover effects for plan cards */
+.plan-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.plan-button:hover::before {
+    left: 100%;
+}
+
+/* Feature dot pulse animation */
+@keyframes featureDotPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.7;
+    }
+}
+
+.animate-feature-dot-pulse {
+    animation: featureDotPulse 1.5s ease-in-out infinite;
+}
+
+/* Service Logo Enhancements */
+.service-logo {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-logo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.service-logo:hover::before {
+    left: 100%;
+}
+
+.service-logo img {
+    transition: all 0.3s ease;
+}
+
+.service-logo:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.1) contrast(1.05);
+}
+
+/* Simplified logo glow - Static for performance */
+.animate-logo-glow {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+    /* Animation removed for performance */
+}
+
+/* Enhanced service card logo container */
+.logo-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-container:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Logo Loading States */
+.logo-loading {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: logoShimmer 2s infinite;
+}
+
+@keyframes logoShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Logo hover effects with brand colors */
+.minecraft-logo:hover {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+.vps-logo:hover {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.web-logo:hover {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.bot-logo:hover {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+}
+
+/* Enhanced logo container with better glass effect */
+.service-logo-enhanced {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-logo-enhanced:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Ensure spin animation always works */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ========================================
+   HIDE NEXT.JS ERROR OVERLAY
+   ======================================== */
+
+/* Hide Next.js error overlay and build indicators */
+#__next-build-watcher,
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast],
+[data-nextjs-dialog],
+nextjs-portal,
+.__next-error-overlay,
+.__next-dev-error-overlay,
+[id*="__next"],
+[class*="__next"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Hide any floating error buttons */
+button[aria-label*="issues"],
+button[aria-label*="error"],
+div[role="button"][aria-label*="issues"],
+div[role="button"][aria-label*="error"] {
+    display: none !important;
+}
+
+/* Hide build activity indicator */
+div[style*="position: fixed"][style*="bottom"][style*="right"] {
+    display: none !important;
+}
+
+/* Hide any red error badges */
+div[style*="background-color: rgb(239, 68, 68)"],
+div[style*="background: rgb(239, 68, 68)"],
+div[style*="background-color: #ef4444"],
+div[style*="background: #ef4444"] {
+    display: none !important;
+}

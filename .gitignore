@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+serviceAccountKey.json
+
+# Data files (migrated to Firestore)
+data/*.json
+
+# Logs
+*.log
+npm-debug.log*
+.npm/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+dist/
+build/
+
+# Archives
+*.tar.gz
+*.zip
+
+# Hardware and security files
+.hardware-id
+encryption-keys.json
+security-incidents.log
+
+# Client packages (contains sensitive data)
+client-packages/
+.vercel
+.env*.local
+
+# Ignored theme and temp folders
+/ATHEME
+/DezerX-Nova-main
+
+# Credentials
+firebase-service-account.json

@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Licenses collection - Open for development (SECURE THIS IN PRODUCTION!)
+    match /licenses/{licenseKey} {
+      // Allow read for anyone (clients need to read their license)
+      allow read: if true;
+      
+      // Allow write for anyone (for development - CHANGE IN PRODUCTION)
+      allow write: if true;
+    }
+    
+    // Security events collection
+    match /security_events/{eventId} {
+      // Allow anyone to create security events
+      allow create: if true;
+      
+      // Allow read for development
+      allow read: if true;
+      
+      // No updates
+      allow update: if false;
+      
+      // Allow delete for development
+      allow delete: if true;
+    }
+    
+    // Admins collection
+    match /admins/{adminId} {
+      // Allow read/write for development
+      allow read, write: if true;
+    }
+    
+    // License requests collection
+    match /license_requests/{requestId} {
+      // Allow read/write for development
+      allow read, write: if true;
+    }
+    
+    // Default allow for development (CHANGE IN PRODUCTION!)
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

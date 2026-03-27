@@ -1,0 +1,18 @@
+{
+    "watch": [
+        "server.js",
+        "src/**/*.js",
+        "src/**/*.ts",
+        ".env",
+        ".env.local"
+    ],
+    "ignore": [
+        "data/**/*",
+        "node_modules/**/*",
+        ".next/**/*",
+        ".git/**/*",
+        "public/**/*"
+    ],
+    "ext": "js,ts,json",
+    "delay": 1000
+}
